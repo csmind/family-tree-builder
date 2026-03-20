@@ -5,61 +5,53 @@ const PersonNode = memo(({ data }) => {
   const isMale = data.gender === 'male';
   const isFemale = data.gender === 'female';
   
-  const borderColor = isMale ? '#4A90D9' : isFemale ? '#D94A8C' : '#888';
-  const bgGradient = isMale 
-    ? 'linear-gradient(135deg, #1a2a4a 0%, #1e3a5f 100%)'
-    : isFemale 
-    ? 'linear-gradient(135deg, #3a1a2e 0%, #4a1e3a 100%)'
-    : 'linear-gradient(135deg, #2a2a2a 0%, #333 100%)';
-
-  const silhouetteColor = isMale ? '#4A90D9' : isFemale ? '#D94A8C' : '#888';
+  const accentColor = isMale ? '#4A90D9' : isFemale ? '#D94A8C' : '#888';
+  const bgColor = isMale ? '#162544' : isFemale ? '#2d1527' : '#1e1e2e';
+  const borderColor = isMale ? '#2a5a9a' : isFemale ? '#7a2a5a' : '#444';
 
   return (
     <div style={{
-      background: bgGradient,
-      border: `2px solid ${borderColor}`,
-      borderRadius: '50%',
-      width: 90,
-      height: 90,
+      width: 120,
+      background: bgColor,
+      border: `1.5px solid ${borderColor}`,
+      borderRadius: 12,
+      padding: '10px 8px 8px',
       display: 'flex',
       flexDirection: 'column',
       alignItems: 'center',
-      justifyContent: 'center',
+      boxShadow: `0 4px 12px rgba(0,0,0,0.3)`,
       position: 'relative',
-      boxShadow: `0 2px 8px rgba(0,0,0,0.3), 0 0 0 1px ${borderColor}22`,
     }}>
-      {/* Silhouette icon */}
+      {/* Avatar circle */}
       <div style={{
-        width: 36,
-        height: 36,
+        width: 44,
+        height: 44,
         borderRadius: '50%',
-        background: `${silhouetteColor}33`,
+        background: `${accentColor}22`,
+        border: `2px solid ${accentColor}55`,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        marginBottom: 2,
+        marginBottom: 6,
       }}>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill={silhouetteColor}>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill={accentColor}>
           <circle cx="12" cy="8" r="4"/>
           <path d="M12 14c-6 0-8 3-8 5v1h16v-1c0-2-2-5-8-5z"/>
         </svg>
       </div>
       
-      {/* Name below the circle (outside) */}
+      {/* Name */}
       <div style={{
-        position: 'absolute',
-        bottom: -22,
-        left: '50%',
-        transform: 'translateX(-50%)',
-        whiteSpace: 'nowrap',
-        fontSize: 10,
+        fontSize: 13,
         fontWeight: 600,
         color: '#e2e8f0',
         textAlign: 'center',
         direction: 'rtl',
-        maxWidth: 120,
+        lineHeight: 1.3,
+        maxWidth: 110,
         overflow: 'hidden',
         textOverflow: 'ellipsis',
+        whiteSpace: 'nowrap',
       }}>
         {data.name || '?'}
       </div>
@@ -67,24 +59,49 @@ const PersonNode = memo(({ data }) => {
       {/* Dates */}
       {data.dates && (
         <div style={{
-          position: 'absolute',
-          bottom: -34,
-          left: '50%',
-          transform: 'translateX(-50%)',
-          whiteSpace: 'nowrap',
-          fontSize: 8,
+          fontSize: 11,
           color: '#94a3b8',
           textAlign: 'center',
+          marginTop: 2,
         }}>
           {data.dates}
         </div>
       )}
 
-      {/* Connection handles */}
-      <Handle type="target" position={Position.Top} style={{ background: borderColor, width: 6, height: 6, border: 'none' }} />
-      <Handle type="source" position={Position.Bottom} style={{ background: borderColor, width: 6, height: 6, border: 'none' }} />
-      <Handle type="source" position={Position.Left} id="partner-left" style={{ background: '#FFD700', width: 4, height: 4, border: 'none' }} />
-      <Handle type="target" position={Position.Right} id="partner-right" style={{ background: '#FFD700', width: 4, height: 4, border: 'none' }} />
+      {/* Gender indicator bar at top */}
+      <div style={{
+        position: 'absolute',
+        top: 0,
+        left: 12,
+        right: 12,
+        height: 2,
+        borderRadius: '0 0 2px 2px',
+        background: accentColor,
+      }} />
+
+      {/* Handles */}
+      <Handle 
+        type="target" 
+        position={Position.Top} 
+        style={{ background: '#6B7280', width: 6, height: 6, border: 'none', top: -3 }} 
+      />
+      <Handle 
+        type="source" 
+        position={Position.Bottom} 
+        style={{ background: '#6B7280', width: 6, height: 6, border: 'none', bottom: -3 }} 
+      />
+      <Handle 
+        type="source" 
+        position={Position.Right} 
+        id="partner-left" 
+        style={{ background: '#D4AF37', width: 5, height: 5, border: 'none' }} 
+      />
+      <Handle 
+        type="target" 
+        position={Position.Left} 
+        id="partner-right" 
+        style={{ background: '#D4AF37', width: 5, height: 5, border: 'none' }} 
+      />
     </div>
   );
 });
