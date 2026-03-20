@@ -1,290 +1,291 @@
 /**
- * Family Tree Layout Engine v6 — Simple & Correct
+ * Family Tree Layout Engine v8 — Focused View
  * 
- * Two-pass approach:
- * Pass 1: BFS from root to assign generation (y-level)
- * Pass 2: Within each generation, order and space nodes
+ * Instead of rendering all 883 people at once (which creates a 63:1 aspect ratio),
+ * this engine renders a focused subset:
+ * - Start from a root person
+ * - Show their ancestors (2 gens up)
+ * - Show their descendants (3 gens down)
+ * - Expandable on demand
  * 
- * Key rule: married-in spouses get their partner's generation
+ * Layout rules:
+ * - Couples side by side (horizontal connector)
+ * - Children centered below parents (T-junction)
+ * - Orthogonal connectors only
+ * - Each generation on its own Y level
  */
 
 const NODE_W = 100;
 const NODE_H = 100;
-const H_SPACING = 20;    // tight horizontal between nodes
-const V_SPACING = 250;   // generous vertical between generations
+const COUPLE_GAP = 25;
+const SIBLING_GAP = 40;
+const GEN_GAP = 200;
 
-export function buildFamilyLayout(familyData) {
+export function buildFamilyLayout(familyData, rootId = null, maxGenDown = 4, maxGenUp = 2) {
   const byId = new Map();
   familyData.forEach(p => byId.set(p.id, p));
 
-  // === PASS 1: Assign generations via BFS ===
-  const generation = new Map();
-  const hasParentInData = new Set();
-  familyData.forEach(p => { if (p.fid || p.mid) hasParentInData.add(p.id); });
-
-  // Build parent->children index
-  const childrenOfPerson = new Map();
+  // Build child lookup
+  const personChildren = new Map();
   familyData.forEach(p => {
     if (p.fid) {
-      if (!childrenOfPerson.has(p.fid)) childrenOfPerson.set(p.fid, []);
-      childrenOfPerson.get(p.fid).push(p.id);
+      if (!personChildren.has(p.fid)) personChildren.set(p.fid, []);
+      if (!personChildren.get(p.fid).includes(p.id)) personChildren.get(p.fid).push(p.id);
     }
     if (p.mid) {
-      if (!childrenOfPerson.has(p.mid)) childrenOfPerson.set(p.mid, []);
-      childrenOfPerson.get(p.mid).push(p.id);
+      if (!personChildren.has(p.mid)) personChildren.set(p.mid, []);
+      if (!personChildren.get(p.mid).includes(p.id)) personChildren.get(p.mid).push(p.id);
     }
   });
 
-  // Find THE root: person with most descendants and no parents
-  function countAllDesc(id, visited = new Set()) {
-    if (visited.has(id)) return 0;
-    visited.add(id);
-    let count = 0;
-    (childrenOfPerson.get(id) || []).forEach(c => {
-      count += 1 + countAllDesc(c, visited);
-    });
+  // Find root if not specified
+  if (!rootId) {
+    const hasParent = new Set();
+    familyData.forEach(p => { if (p.fid || p.mid) hasParent.add(p.id); });
+    
+    function countDesc(id, visited = new Set()) {
+      if (visited.has(id)) return 0;
+      visited.add(id);
+      let count = 0;
+      (personChildren.get(id) || []).forEach(c => { count += 1 + countDesc(c, visited); });
+      const p = byId.get(id);
+      if (p && p.pids) {
+        p.pids.forEach(pid => {
+          (personChildren.get(pid) || []).forEach(c => {
+            if (!visited.has(c)) { count += 1 + countDesc(c, visited); }
+          });
+        });
+      }
+      return count;
+    }
+
+    const roots = familyData
+      .filter(p => !hasParent.has(p.id))
+      .map(p => ({ id: p.id, desc: countDesc(p.id) }))
+      .sort((a, b) => b.desc - a.desc);
+    
+    rootId = roots[0]?.id || familyData[0]?.id;
+  }
+
+  // Collect visible people: root + ancestors (up) + descendants (down)
+  const visible = new Set();
+  
+  // Add ancestors
+  function addAncestors(id, depth) {
+    if (depth > maxGenUp || !id) return;
+    visible.add(id);
     const p = byId.get(id);
+    if (!p) return;
+    if (p.fid) { visible.add(p.fid); addAncestors(p.fid, depth + 1); }
+    if (p.mid) { visible.add(p.mid); addAncestors(p.mid, depth + 1); }
+  }
+
+  // Add descendants
+  function addDescendants(id, depth) {
+    if (depth > maxGenDown || !id) return;
+    visible.add(id);
+    const p = byId.get(id);
+    if (!p) return;
+    // Add spouse
+    if (p.pids) p.pids.forEach(pid => visible.add(pid));
+    // Add children
+    const children = getUniqueChildren(id);
+    children.forEach(cid => addDescendants(cid, depth + 1));
+  }
+
+  function getUniqueChildren(personId) {
+    const result = new Set();
+    (personChildren.get(personId) || []).forEach(c => result.add(c));
+    // Also get children through spouse
+    const p = byId.get(personId);
     if (p && p.pids) {
       p.pids.forEach(pid => {
-        (childrenOfPerson.get(pid) || []).forEach(c => {
-          if (!visited.has(c)) count += 1 + countAllDesc(c, visited);
-        });
+        (personChildren.get(pid) || []).forEach(c => result.add(c));
       });
     }
-    return count;
+    return [...result];
   }
 
-  const roots = familyData
-    .filter(p => !hasParentInData.has(p.id))
-    .map(p => ({ id: p.id, desc: countAllDesc(p.id) }))
-    .sort((a, b) => b.desc - a.desc);
+  addAncestors(rootId, 0);
+  addDescendants(rootId, 0);
 
-  // BFS from root
-  const bfsQueue = [];
-  if (roots.length > 0) {
-    bfsQueue.push({ id: roots[0].id, gen: 0 });
-  }
-
-  while (bfsQueue.length > 0) {
-    const { id, gen } = bfsQueue.shift();
-    if (generation.has(id)) continue;
-    generation.set(id, gen);
-
-    const person = byId.get(id);
-    if (!person) continue;
-
-    // Spouse gets same generation
-    if (person.pids) {
-      person.pids.forEach(pid => {
-        if (!generation.has(pid)) {
-          generation.set(pid, gen);
-          bfsQueue.push({ id: pid, gen });
-        }
-      });
-    }
-
-    // Children get gen + 1
-    (childrenOfPerson.get(id) || []).forEach(cid => {
-      if (!generation.has(cid)) {
-        bfsQueue.push({ id: cid, gen: gen + 1 });
-      }
-    });
-  }
-
-  // Assign remaining unvisited people
-  familyData.forEach(p => {
-    if (!generation.has(p.id)) {
-      // Try partner's generation
-      if (p.pids) {
-        for (const pid of p.pids) {
-          if (generation.has(pid)) {
-            generation.set(p.id, generation.get(pid));
-            break;
-          }
-        }
-      }
-      if (!generation.has(p.id)) {
-        generation.set(p.id, 0);
-      }
-    }
-  });
-
-  // === PASS 2: Position nodes ===
-  // Group by generation
-  const genGroups = new Map();
-  for (const [id, gen] of generation) {
-    if (!genGroups.has(gen)) genGroups.set(gen, []);
-    genGroups.get(gen).push(id);
-  }
-
-  // Within each generation, order: keep couples adjacent
+  // Now layout only visible people
   const positions = new Map();
-  const sortedGens = [...genGroups.keys()].sort((a, b) => a - b);
+  const laid = new Set();
 
-  sortedGens.forEach(gen => {
-    let members = genGroups.get(gen);
+  // Measure subtree width (recursive)
+  function measure(personId, depth) {
+    if (laid.has(personId) || depth > maxGenDown) return NODE_W;
+    if (!visible.has(personId)) return NODE_W;
+    
+    const person = byId.get(personId);
+    if (!person) return NODE_W;
 
-    // Sort members: group couples together
-    const ordered = [];
-    const placed = new Set();
+    const partner = (person.pids || []).find(pid => visible.has(pid) && !laid.has(pid));
+    const unitWidth = partner ? (NODE_W * 2 + COUPLE_GAP) : NODE_W;
 
-    members.forEach(id => {
-      if (placed.has(id)) return;
-      const person = byId.get(id);
+    const children = getUniqueChildren(personId).filter(c => visible.has(c) && !laid.has(c));
+    if (children.length === 0) return unitWidth;
+
+    let childrenWidth = 0;
+    children.forEach((cid, i) => {
+      childrenWidth += measure(cid, depth + 1);
+      if (i < children.length - 1) childrenWidth += SIBLING_GAP;
+    });
+
+    return Math.max(unitWidth, childrenWidth);
+  }
+
+  // Layout subtree
+  function layout(personId, centerX, y, depth) {
+    if (laid.has(personId) || depth > maxGenDown) return;
+    if (!visible.has(personId)) return;
+    
+    const person = byId.get(personId);
+    if (!person) return;
+
+    laid.add(personId);
+
+    // Find partner
+    const partner = (person.pids || []).find(pid => visible.has(pid) && !laid.has(pid));
+    
+    if (partner) {
+      laid.add(partner);
+      // Place couple side by side
+      const pData = byId.get(personId);
+      const sData = byId.get(partner);
       
-      // Check for partner in same generation
-      if (person && person.pids) {
-        const partner = person.pids.find(pid => 
-          generation.get(pid) === gen && !placed.has(pid)
-        );
-        if (partner) {
-          placed.add(id);
-          placed.add(partner);
-          // Female left, Male right (for RTL display)
-          const p1 = byId.get(id);
-          const p2 = byId.get(partner);
-          if (p1.gender === 'female') {
-            ordered.push({ type: 'couple', ids: [id, partner] });
-          } else {
-            ordered.push({ type: 'couple', ids: [partner, id] });
-          }
-          return;
-        }
+      // Female left, male right (for visual convention)
+      let leftId = personId, rightId = partner;
+      if (pData.gender === 'male') {
+        rightId = personId;
+        leftId = partner;
       }
-      placed.add(id);
-      ordered.push({ type: 'single', ids: [id] });
-    });
+      
+      positions.set(leftId, { x: centerX - NODE_W / 2 - COUPLE_GAP / 2, y });
+      positions.set(rightId, { x: centerX + NODE_W / 2 + COUPLE_GAP / 2, y });
+    } else {
+      positions.set(personId, { x: centerX, y });
+    }
 
-    // Position within row
-    const y = gen * V_SPACING;
-    let x = 0;
-    const COUPLE_INTERNAL_GAP = 20;
+    // Layout children
+    const children = getUniqueChildren(personId).filter(c => visible.has(c) && !laid.has(c));
+    if (children.length === 0) return;
 
-    ordered.forEach(item => {
-      if (item.type === 'couple') {
-        positions.set(item.ids[0], { x, y });
-        positions.set(item.ids[1], { x: x + NODE_W + COUPLE_INTERNAL_GAP, y });
-        x += NODE_W * 2 + COUPLE_INTERNAL_GAP + H_SPACING;
-      } else {
-        positions.set(item.ids[0], { x, y });
-        x += NODE_W + H_SPACING;
-      }
-    });
+    // Measure children
+    const childMeasures = children.map(cid => ({
+      id: cid,
+      width: measure(cid, depth + 1),
+    }));
 
-    // Center the row
-    const rowWidth = x - H_SPACING;
-    const offset = -rowWidth / 2;
-    ordered.forEach(item => {
-      item.ids.forEach(id => {
-        if (positions.has(id)) {
-          positions.get(id).x += offset;
-        }
-      });
-    });
-  });
+    const totalWidth = childMeasures.reduce((s, c) => s + c.width, 0)
+      + (childMeasures.length - 1) * SIBLING_GAP;
 
-  // === PASS 3: Improve child-parent alignment ===
-  // For each couple, move them to be centered above their children
-  // Do this from bottom generation up
-  for (let pass = 0; pass < 3; pass++) {
-    [...sortedGens].reverse().forEach(gen => {
-      if (gen === sortedGens[sortedGens.length - 1]) return; // skip bottom
+    const childY = y + GEN_GAP;
+    let x = centerX - totalWidth / 2;
 
-      const members = genGroups.get(gen);
-      const placed = new Set();
-
-      members.forEach(id => {
-        if (placed.has(id)) return;
-        const person = byId.get(id);
-        
-        // Find all children of this person
-        const myChildren = (childrenOfPerson.get(id) || []).filter(c => positions.has(c));
-        
-        // If couple, merge children
-        let partnerId = null;
-        if (person && person.pids) {
-          partnerId = person.pids.find(pid => generation.get(pid) === gen && !placed.has(pid));
-        }
-
-        let allChildren = [...myChildren];
-        if (partnerId) {
-          const partnerChildren = (childrenOfPerson.get(partnerId) || []).filter(c => positions.has(c));
-          partnerChildren.forEach(c => { if (!allChildren.includes(c)) allChildren.push(c); });
-        }
-
-        if (allChildren.length === 0) return;
-
-        // Find center of children
-        const childXs = allChildren.map(c => positions.get(c).x + NODE_W / 2);
-        const childCenter = (Math.min(...childXs) + Math.max(...childXs)) / 2;
-
-        // Move parent(s) to center above children
-        if (partnerId) {
-          placed.add(id);
-          placed.add(partnerId);
-          const coupleWidth = NODE_W * 2 + 20; // node + gap + node
-          positions.get(id).x = childCenter - coupleWidth / 2;
-          positions.get(partnerId).x = childCenter + coupleWidth / 2 - NODE_W;
-        } else {
-          placed.add(id);
-          positions.get(id).x = childCenter - NODE_W / 2;
-        }
-      });
+    childMeasures.forEach(({ id: cid, width }) => {
+      layout(cid, x + width / 2, childY, depth + 1);
+      x += width + SIBLING_GAP;
     });
   }
+
+  // Layout ancestors above the root
+  function layoutAncestors(personId, centerX, y, depth) {
+    if (depth > maxGenUp) return;
+    const person = byId.get(personId);
+    if (!person) return;
+
+    if (person.fid && visible.has(person.fid) && !positions.has(person.fid)) {
+      const father = byId.get(person.fid);
+      const mother = person.mid && visible.has(person.mid) ? byId.get(person.mid) : null;
+      
+      const parentY = y - GEN_GAP;
+      
+      if (mother && !positions.has(person.mid)) {
+        positions.set(person.fid, { x: centerX + NODE_W / 2 + COUPLE_GAP / 2, y: parentY });
+        positions.set(person.mid, { x: centerX - NODE_W / 2 - COUPLE_GAP / 2, y: parentY });
+        layoutAncestors(person.fid, centerX + NODE_W / 2 + COUPLE_GAP / 2 + NODE_W, parentY, depth + 1);
+        layoutAncestors(person.mid, centerX - NODE_W / 2 - COUPLE_GAP / 2 - NODE_W, parentY, depth + 1);
+      } else {
+        positions.set(person.fid, { x: centerX, y: parentY });
+        layoutAncestors(person.fid, centerX, parentY, depth + 1);
+      }
+    } else if (person.mid && visible.has(person.mid) && !positions.has(person.mid)) {
+      const parentY = y - GEN_GAP;
+      positions.set(person.mid, { x: centerX, y: parentY });
+      layoutAncestors(person.mid, centerX, parentY, depth + 1);
+    }
+  }
+
+  // Start layout from root
+  const rootWidth = measure(rootId, 0);
+  const rootCenterX = rootWidth / 2;
+  const rootY = maxGenUp * GEN_GAP; // Leave space for ancestors above
+
+  layout(rootId, rootCenterX, rootY, 0);
+  layoutAncestors(rootId, rootCenterX, rootY, 0);
 
   // === Build React Flow output ===
-  const nodes = familyData
-    .filter(p => positions.has(p.id))
-    .map(person => ({
-      id: String(person.id),
+  const nodes = [];
+  const edges = [];
+  let edgeId = 0;
+
+  for (const [id, pos] of positions) {
+    const person = byId.get(id);
+    if (!person) continue;
+    
+    nodes.push({
+      id: String(id),
       type: 'person',
-      position: positions.get(person.id),
+      position: { x: pos.x - NODE_W / 2, y: pos.y },
       data: {
         name: person.name,
         gender: person.gender,
         dates: person.dates,
+        hasChildren: (personChildren.get(id) || []).some(c => !visible.has(c)),
       },
-    }));
+    });
+  }
 
-  const edges = [];
-  let edgeId = 0;
-
-  // Partner edges (gold)
+  // Partner edges
   const addedPartners = new Set();
-  familyData.forEach(person => {
-    if (person.pids) {
-      person.pids.forEach(pid => {
-        const key = [Math.min(person.id, pid), Math.max(person.id, pid)].join('-');
-        if (!addedPartners.has(key) && positions.has(person.id) && positions.has(pid)) {
-          addedPartners.add(key);
-          edges.push({
-            id: `p-${edgeId++}`,
-            source: String(person.id),
-            target: String(pid),
-            sourceHandle: 'partner-left',
-            targetHandle: 'partner-right',
-            type: 'straight',
-            style: { stroke: '#D4AF37', strokeWidth: 2 },
-          });
-        }
-      });
-    }
-  });
+  for (const [id] of positions) {
+    const person = byId.get(id);
+    if (!person || !person.pids) continue;
+    person.pids.forEach(pid => {
+      const key = [Math.min(id, pid), Math.max(id, pid)].join('-');
+      if (!addedPartners.has(key) && positions.has(pid)) {
+        addedPartners.add(key);
+        edges.push({
+          id: `p-${edgeId++}`,
+          source: String(id),
+          target: String(pid),
+          sourceHandle: 'partner-left',
+          targetHandle: 'partner-right',
+          type: 'straight',
+          style: { stroke: '#D4AF37', strokeWidth: 2 },
+        });
+      }
+    });
+  }
 
-  // Parent→child edges (one parent per child to avoid double lines)
-  familyData.forEach(person => {
-    const parentId = person.fid || person.mid;
-    if (parentId && positions.has(parentId) && positions.has(person.id)) {
+  // Parent-child edges
+  for (const [id] of positions) {
+    const person = byId.get(id);
+    if (!person) continue;
+    const parentId = person.fid && positions.has(person.fid) ? person.fid : 
+                     person.mid && positions.has(person.mid) ? person.mid : null;
+    if (parentId) {
       edges.push({
         id: `c-${edgeId++}`,
         source: String(parentId),
-        target: String(person.id),
+        target: String(id),
         type: 'smoothstep',
         style: { stroke: '#6B7280', strokeWidth: 1.5 },
       });
     }
-  });
+  }
 
-  return { nodes, edges };
+  return { nodes, edges, visibleCount: positions.size, totalCount: familyData.length };
 }
