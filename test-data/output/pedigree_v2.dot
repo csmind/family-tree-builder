@@ -1,0 +1,36 @@
+digraph pedigree {
+  rankdir=BT;
+  splines=ortho;
+  nodesep=0.6;
+  ranksep=1.0;
+  bgcolor="#FDF8F0";
+  pad="0.5";
+  label=<<FONT FACE="Amiri" POINT-SIZE="22"><B>أسلاف محمد رضا</B></FONT>>;
+  labelloc=t;
+  node [shape=ellipse style="filled" width=1.3 height=0.9 penwidth=1.2 fontname="Amiri" fontsize=10];
+  edge [arrowhead=none arrowtail=none color="#8B7355" penwidth=1.0];
+  "@I2@" [label=<?> fillcolor="#F0E4D8" color="#A0876C"];
+  "@I8@" [label=<عبدالله رشيد> fillcolor="#E8DDD0" color="#8B7355"];
+  "@I7@" [label=<أم ل عباس رشيد> fillcolor="#F0E4D8" color="#A0876C"];
+  "@I5@" [label=<رشيد> fillcolor="#E8DDD0" color="#8B7355"];
+  "@I3@" [label=<محمد باقر> fillcolor="#E8DDD0" color="#8B7355"];
+  "@I1@" [label=<حسن> fillcolor="#E8DDD0" color="#8B7355"];
+  "@I15@" [label=<أم ل حجي حيدر> fillcolor="#F0E4D8" color="#A0876C"];
+  "@I20@" [label=<محمد رضا> fillcolor="#E8DDD0" color="#8B7355"];
+  "couple_@F1@" [shape=point width=0.01 height=0.01 label=""];
+  {rank=same; "@I1@"; "couple_@F1@"; "@I2@"};
+  "@I1@" -> "couple_@F1@" [arrowhead=none];
+  "couple_@F1@" -> "@I2@" [arrowhead=none];
+  "@I3@" -> "couple_@F1@" [arrowhead=none];
+  "@I5@" -> "@I3@" [arrowhead=none];
+  "couple_@F3@" [shape=point width=0.01 height=0.01 label=""];
+  {rank=same; "@I5@"; "couple_@F3@"; "@I7@"};
+  "@I5@" -> "couple_@F3@" [arrowhead=none];
+  "couple_@F3@" -> "@I7@" [arrowhead=none];
+  "@I8@" -> "couple_@F3@" [arrowhead=none];
+  "couple_@F5@" [shape=point width=0.01 height=0.01 label=""];
+  {rank=same; "@I8@"; "couple_@F5@"; "@I15@"};
+  "@I8@" -> "couple_@F5@" [arrowhead=none];
+  "couple_@F5@" -> "@I15@" [arrowhead=none];
+  "@I20@" -> "couple_@F5@" [arrowhead=none];
+}

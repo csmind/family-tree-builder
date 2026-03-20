@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FamilyTreeBuilder — BALKAN Test (883 people)</title>
+    <script src="familytree.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #1a1a2e; color: #fff; }
+        #header { padding: 16px 24px; background: #16213e; border-bottom: 1px solid #0f3460; display: flex; justify-content: space-between; align-items: center; }
+        #header h1 { font-size: 18px; font-weight: 600; }
+        #stats { font-size: 13px; color: #a0aec0; }
+        #tree { width: 100%; height: calc(100vh - 56px); }
+    </style>
+</head>
+<body>
+    <div id="header">
+        <h1>🌳 عائلة الرشيد — Alrasheed Family Tree</h1>
+        <div id="stats">Loading...</div>
+    </div>
+    <div id="tree"></div>
+
+    <script>
+        // Performance tracking
+        const t0 = performance.now();
+
+        // Load GEDCOM data (pre-parsed to JSON)
+        fetch('./alrasheed_balkan.json')
+            .then(r => r.json())
+            .then(nodes => {
+                const t1 = performance.now();
+                document.getElementById('stats').textContent = 
+                    `${nodes.length} people | Data loaded in ${Math.round(t1-t0)}ms`;
+
+                var family = new FamilyTree(document.getElementById("tree"), {
+                    mouseScrool: FamilyTree.action.zoom,
+                    scaleInitial: FamilyTree.match.boundary,
+                    enableSearch: true,
+                    nodeBinding: {
+                        field_0: "name",
+                        field_1: "dates",
+                        img_0: "img"
+                    },
+                    nodeMenu: {
+                        details: { text: "Details" },
+                        edit: { text: "Edit" },
+                    },
+                    toolbar: {
+                        fullScreen: true,
+                        zoom: true,
+                        fit: true,
+                    },
+                    nodes: nodes,
+                    tags: {
+                        "deceased": {
+                            template: "base"
+                        }
+                    }
+                });
+
+                family.onInit(function() {
+                    const t2 = performance.now();
+                    document.getElementById('stats').textContent = 
+                        `${nodes.length} people | Data: ${Math.round(t1-t0)}ms | Render: ${Math.round(t2-t1)}ms | Total: ${Math.round(t2-t0)}ms`;
+                });
+            })
+            .catch(err => {
+                document.getElementById('stats').textContent = 'Error: ' + err.message;
+                console.error(err);
+            });
+    </script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+digraph family {
+  // Global settings
+  rankdir=TB;
+  splines=ortho;
+  nodesep=0.6;
+  ranksep=1.2;
+  bgcolor="#FDF8F0";
+  pad="0.5";
+  
+  // Title
+  label=<<FONT FACE="Amiri" POINT-SIZE="22"><B>شجرة عائلة محمد رضا</B></FONT>>;
+  labelloc=t;
+  
+  // Default node style - oval with photo placeholder
+  node [
+    shape=ellipse
+    style="filled"
+    width=1.3
+    height=0.9
+    penwidth=1.2
+    fontname="Amiri"
+    fontsize=10
+  ];
+  
+  // Default edge style - no arrows, orthogonal
+  edge [
+    arrowhead=none
+    arrowtail=none
+    color="#8B7355"
+    penwidth=1.0
+  ];
+  
+  "@I286@" [label=<اشرف> fillcolor="#F0E4D8" color="#A0876C"];
+  "@I123@" [label=<صالحه> fillcolor="#F0E4D8" color="#A0876C"];
+  "@I115@" [label=<حجي حسن> fillcolor="#E8DDD0" color="#8B7355"];
+  "@I118@" [label=<حجي نصير> fillcolor="#E8DDD0" color="#8B7355"];
+  "@I116@" [label=<اغا حسين> fillcolor="#E8DDD0" color="#8B7355"];
+  "@I117@" [label=<فرج الله> fillcolor="#E8DDD0" color="#8B7355"];
+  "@I121@" [label=<سلطونه> fillcolor="#F0E4D8" color="#A0876C"];
+  "@I277@" [label=<عزت> fillcolor="#F0E4D8" color="#A0876C"];
+  "@I289@" [label=<رقيه بكم> fillcolor="#F0E4D8" color="#A0876C"];
+  "@I124@" [label=<بيبي كل> fillcolor="#F0E4D8" color="#A0876C"];
+  "@I233@" [label=<قمر محمد الكربلائي> fillcolor="#F0E4D8" color="#A0876C"];
+  "@I113@" [label=<مريم بجم> fillcolor="#F0E4D8" color="#A0876C"];
+  "@I232@" [label=<خاتون محمد باقر> fillcolor="#F0E4D8" color="#A0876C"];
+  "@I20@" [label=<محمد رضا> fillcolor="#E8DDD0" color="#8B7355"];
+  "@I125@" [label=<خاتم نصرالله الصراف> fillcolor="#F0E4D8" color="#A0876C"];
+  "@I114@" [label=<اغا علي> fillcolor="#E8DDD0" color="#8B7355"];
+  "@I122@" [label=<فاطمه> fillcolor="#F0E4D8" color="#A0876C"];
+  "@I119@" [label=<عبدالرسول> fillcolor="#E8DDD0" color="#8B7355"];
+  "@I120@" [label=<كوهر> fillcolor="#F0E4D8" color="#A0876C"];
+  "couple_@F31@" [shape=point width=0.01 height=0.01 label=""];
+  {rank=same; "@I20@"; "couple_@F31@"; "@I113@"};
+  "@I20@" -> "couple_@F31@" [arrowhead=none];
+  "couple_@F31@" -> "@I113@" [arrowhead=none];
+  "junction_@F31@" [shape=point width=0.01 height=0.01 label=""];
+  "couple_@F31@" -> "junction_@F31@" [arrowhead=none];
+  "junction_@F31@" -> "@I114@" [arrowhead=none];
+  "junction_@F31@" -> "@I115@" [arrowhead=none];
+  "junction_@F31@" -> "@I116@" [arrowhead=none];
+  "junction_@F31@" -> "@I117@" [arrowhead=none];
+  "junction_@F31@" -> "@I118@" [arrowhead=none];
+  "junction_@F31@" -> "@I119@" [arrowhead=none];
+  "junction_@F31@" -> "@I120@" [arrowhead=none];
+  "junction_@F31@" -> "@I121@" [arrowhead=none];
+  "junction_@F31@" -> "@I122@" [arrowhead=none];
+  "junction_@F31@" -> "@I123@" [arrowhead=none];
+  "junction_@F31@" -> "@I124@" [arrowhead=none];
+  {rank=same; "@I114@"; "@I115@"; "@I116@"; "@I117@"; "@I118@"; "@I119@"; "@I120@"; "@I121@"; "@I122@"; "@I123@"; "@I124@"};
+  "couple_@F32@" [shape=point width=0.01 height=0.01 label=""];
+  {rank=same; "@I114@"; "couple_@F32@"; "@I125@"};
+  "@I114@" -> "couple_@F32@" [arrowhead=none];
+  "couple_@F32@" -> "@I125@" [arrowhead=none];
+  "couple_@F61@" [shape=point width=0.01 height=0.01 label=""];
+  {rank=same; "@I115@"; "couple_@F61@"; "@I232@"};
+  "@I115@" -> "couple_@F61@" [arrowhead=none];
+  "couple_@F61@" -> "@I232@" [arrowhead=none];
+  "couple_@F62@" [shape=point width=0.01 height=0.01 label=""];
+  {rank=same; "@I115@"; "couple_@F62@"; "@I233@"};
+  "@I115@" -> "couple_@F62@" [arrowhead=none];
+  "couple_@F62@" -> "@I233@" [arrowhead=none];
+  "couple_@F72@" [shape=point width=0.01 height=0.01 label=""];
+  {rank=same; "@I116@"; "couple_@F72@"; "@I277@"};
+  "@I116@" -> "couple_@F72@" [arrowhead=none];
+  "couple_@F72@" -> "@I277@" [arrowhead=none];
+  "couple_@F76@" [shape=point width=0.01 height=0.01 label=""];
+  {rank=same; "@I117@"; "couple_@F76@"; "@I286@"};
+  "@I117@" -> "couple_@F76@" [arrowhead=none];
+  "couple_@F76@" -> "@I286@" [arrowhead=none];
+  "couple_@F78@" [shape=point width=0.01 height=0.01 label=""];
+  {rank=same; "@I118@"; "couple_@F78@"; "@I289@"};
+  "@I118@" -> "couple_@F78@" [arrowhead=none];
+  "couple_@F78@" -> "@I289@" [arrowhead=none];
+}

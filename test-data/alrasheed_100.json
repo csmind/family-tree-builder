@@ -1,0 +1,809 @@
+[
+  {
+    "id": 1,
+    "name": "حسن",
+    "gender": "male",
+    "pids": [
+      2
+    ]
+  },
+  {
+    "id": 2,
+    "name": "?",
+    "gender": "female",
+    "pids": [
+      1
+    ]
+  },
+  {
+    "id": 3,
+    "name": "محمد باقر",
+    "gender": "male",
+    "fid": 1,
+    "mid": 2
+  },
+  {
+    "id": 4,
+    "name": "رشيد",
+    "gender": "male",
+    "fid": 3,
+    "pids": [
+      6
+    ]
+  },
+  {
+    "id": 5,
+    "name": "حسن رشيد",
+    "gender": "male",
+    "fid": 4,
+    "mid": 6,
+    "pids": [
+      10
+    ]
+  },
+  {
+    "id": 6,
+    "name": "أم ل عباس رشيد",
+    "gender": "female",
+    "pids": [
+      4
+    ]
+  },
+  {
+    "id": 7,
+    "name": "عبدالله رشيد",
+    "gender": "male",
+    "fid": 4,
+    "mid": 6,
+    "pids": [
+      14
+    ]
+  },
+  {
+    "id": 8,
+    "name": "عباس رشيد",
+    "gender": "male",
+    "fid": 4,
+    "mid": 6
+  },
+  {
+    "id": 9,
+    "name": "شاه بجم",
+    "gender": "female",
+    "fid": 5,
+    "mid": 10
+  },
+  {
+    "id": 10,
+    "name": "أم ل شاه بجم",
+    "gender": "female",
+    "pids": [
+      5
+    ]
+  },
+  {
+    "id": 11,
+    "name": "خير النساء",
+    "gender": "female",
+    "fid": 5,
+    "mid": 10
+  },
+  {
+    "id": 12,
+    "name": "مريم بجم",
+    "gender": "female",
+    "fid": 5,
+    "mid": 10
+  },
+  {
+    "id": 13,
+    "name": "حجي حيدر",
+    "gender": "male",
+    "fid": 7,
+    "mid": 14,
+    "pids": [
+      16
+    ]
+  },
+  {
+    "id": 14,
+    "name": "أم ل حجي حيدر",
+    "gender": "female",
+    "pids": [
+      7
+    ]
+  },
+  {
+    "id": 15,
+    "name": "سكينه",
+    "gender": "female",
+    "fid": 7,
+    "mid": 14,
+    "pids": [
+      22
+    ]
+  },
+  {
+    "id": 16,
+    "name": "زبيدة غلوم رمضان بهبهانى",
+    "gender": "female",
+    "pids": [
+      13
+    ]
+  },
+  {
+    "id": 17,
+    "name": "نرجس",
+    "gender": "female",
+    "fid": 7,
+    "mid": 14
+  },
+  {
+    "id": 18,
+    "name": "بيبي",
+    "gender": "female",
+    "fid": 7,
+    "mid": 14,
+    "pids": [
+      23
+    ]
+  },
+  {
+    "id": 19,
+    "name": "محمد رضا",
+    "gender": "male",
+    "fid": 7,
+    "mid": 14
+  },
+  {
+    "id": 20,
+    "name": "محمد الكربلائى",
+    "gender": "male",
+    "fid": 7,
+    "mid": 14
+  },
+  {
+    "id": 21,
+    "name": "سلطان",
+    "gender": "male",
+    "fid": 7,
+    "mid": 14
+  },
+  {
+    "id": 22,
+    "name": "محمد علي خان",
+    "gender": "male",
+    "pids": [
+      15
+    ]
+  },
+  {
+    "id": 23,
+    "name": "يوسف يوسفي",
+    "gender": "male",
+    "pids": [
+      18
+    ]
+  },
+  {
+    "id": 24,
+    "name": "عيسى",
+    "gender": "male",
+    "fid": 13,
+    "mid": 16,
+    "pids": [
+      29
+    ]
+  },
+  {
+    "id": 25,
+    "name": "خديجه",
+    "gender": "female",
+    "fid": 13,
+    "mid": 16,
+    "pids": [
+      27
+    ]
+  },
+  {
+    "id": 26,
+    "name": "زهراء",
+    "gender": "female",
+    "fid": 13,
+    "mid": 16,
+    "pids": [
+      28
+    ]
+  },
+  {
+    "id": 27,
+    "name": "عبدالكريم حجي حسن",
+    "gender": "male",
+    "pids": [
+      25
+    ]
+  },
+  {
+    "id": 28,
+    "name": "كاظم برومند",
+    "gender": "male",
+    "pids": [
+      26
+    ]
+  },
+  {
+    "id": 29,
+    "name": "ساره عوض",
+    "gender": "female",
+    "pids": [
+      24
+    ]
+  },
+  {
+    "id": 30,
+    "name": "محمد عيسى",
+    "gender": "male",
+    "fid": 24,
+    "mid": 29,
+    "pids": [
+      35
+    ]
+  },
+  {
+    "id": 31,
+    "name": "اسماعيل",
+    "gender": "male",
+    "fid": 24,
+    "mid": 29,
+    "pids": [
+      52
+    ]
+  },
+  {
+    "id": 32,
+    "name": "ابراهيم",
+    "gender": "male",
+    "fid": 24,
+    "mid": 29,
+    "pids": [
+      55
+    ]
+  },
+  {
+    "id": 33,
+    "name": "بتول",
+    "gender": "female",
+    "fid": 24,
+    "mid": 29,
+    "pids": [
+      59
+    ]
+  },
+  {
+    "id": 34,
+    "name": "نصره",
+    "gender": "female",
+    "fid": 24,
+    "mid": 29,
+    "pids": [
+      60
+    ]
+  },
+  {
+    "id": 35,
+    "name": "فوزيه جاسم ابو البنات",
+    "gender": "female",
+    "pids": [
+      30
+    ]
+  },
+  {
+    "id": 36,
+    "name": "فاضل",
+    "gender": "male",
+    "fid": 30,
+    "mid": 35,
+    "pids": [
+      43
+    ]
+  },
+  {
+    "id": 37,
+    "name": "جلال",
+    "gender": "male",
+    "fid": 30,
+    "mid": 35,
+    "pids": [
+      47
+    ]
+  },
+  {
+    "id": 38,
+    "name": "رشيد",
+    "gender": "male",
+    "fid": 30,
+    "mid": 35,
+    "pids": [
+      49
+    ]
+  },
+  {
+    "id": 39,
+    "name": "مسعود",
+    "gender": "male",
+    "fid": 30,
+    "mid": 35
+  },
+  {
+    "id": 40,
+    "name": "سوسن",
+    "gender": "female",
+    "fid": 30,
+    "mid": 35
+  },
+  {
+    "id": 41,
+    "name": "نادية",
+    "gender": "female",
+    "fid": 30,
+    "mid": 35
+  },
+  {
+    "id": 42,
+    "name": "منى",
+    "gender": "female",
+    "fid": 30,
+    "mid": 35
+  },
+  {
+    "id": 43,
+    "name": "مريم دشتي",
+    "gender": "female",
+    "pids": [
+      36
+    ]
+  },
+  {
+    "id": 44,
+    "name": "هاشم",
+    "gender": "male",
+    "fid": 36,
+    "mid": 43
+  },
+  {
+    "id": 45,
+    "name": "عمران",
+    "gender": "male",
+    "fid": 36,
+    "mid": 43
+  },
+  {
+    "id": 46,
+    "name": "علي",
+    "gender": "male",
+    "fid": 36,
+    "mid": 43
+  },
+  {
+    "id": 47,
+    "name": "فاطمه الدريع",
+    "gender": "female",
+    "pids": [
+      37
+    ]
+  },
+  {
+    "id": 48,
+    "name": "عبدالمحسن",
+    "gender": "male",
+    "fid": 37,
+    "mid": 47
+  },
+  {
+    "id": 49,
+    "name": "مريم عباس عيدان",
+    "gender": "female",
+    "pids": [
+      38
+    ]
+  },
+  {
+    "id": 50,
+    "name": "حسين",
+    "gender": "male",
+    "fid": 38,
+    "mid": 49
+  },
+  {
+    "id": 51,
+    "name": "زينب",
+    "gender": "female",
+    "fid": 38,
+    "mid": 49
+  },
+  {
+    "id": 52,
+    "name": "بروين جواد الرشيد",
+    "gender": "female",
+    "pids": [
+      31
+    ]
+  },
+  {
+    "id": 53,
+    "name": "منال",
+    "gender": "female",
+    "fid": 31,
+    "mid": 52
+  },
+  {
+    "id": 54,
+    "name": "الاء",
+    "gender": "female",
+    "fid": 31,
+    "mid": 52
+  },
+  {
+    "id": 55,
+    "name": "عواطف عبدالحميد معرفي",
+    "gender": "female",
+    "pids": [
+      32
+    ]
+  },
+  {
+    "id": 56,
+    "name": "علي",
+    "gender": "male",
+    "fid": 32,
+    "mid": 55
+  },
+  {
+    "id": 57,
+    "name": "ميثم",
+    "gender": "male",
+    "fid": 32,
+    "mid": 55
+  },
+  {
+    "id": 58,
+    "name": "كوثر",
+    "gender": "female",
+    "fid": 32,
+    "mid": 55
+  },
+  {
+    "id": 59,
+    "name": "عبدالله محمد حسن ابو البنات",
+    "gender": "male",
+    "pids": [
+      33
+    ]
+  },
+  {
+    "id": 60,
+    "name": "عبدالحميد كاظم",
+    "gender": "male",
+    "pids": [
+      34
+    ]
+  },
+  {
+    "id": 61,
+    "name": "جواد",
+    "gender": "male",
+    "fid": 13,
+    "mid": 16,
+    "pids": [
+      63
+    ]
+  },
+  {
+    "id": 62,
+    "name": "محمد جعفر آل الرشيد",
+    "gender": "male",
+    "dates": " – 2023",
+    "fid": 13,
+    "mid": 16,
+    "pids": [
+      83
+    ]
+  },
+  {
+    "id": 63,
+    "name": "مريم حجي حسن",
+    "gender": "female",
+    "pids": [
+      61
+    ]
+  },
+  {
+    "id": 64,
+    "name": "عدنان",
+    "gender": "male",
+    "fid": 61,
+    "mid": 63
+  },
+  {
+    "id": 65,
+    "name": "عبدالله",
+    "gender": "male",
+    "fid": 61,
+    "mid": 63,
+    "pids": [
+      70
+    ]
+  },
+  {
+    "id": 66,
+    "name": "عادل",
+    "gender": "male",
+    "fid": 61,
+    "mid": 63,
+    "pids": [
+      74
+    ]
+  },
+  {
+    "id": 67,
+    "name": "عبدالمطلب الرشيد",
+    "gender": "male",
+    "dates": "1962",
+    "fid": 61,
+    "mid": 63,
+    "pids": [
+      79
+    ]
+  },
+  {
+    "id": 68,
+    "name": "بروين",
+    "gender": "female",
+    "fid": 61,
+    "mid": 63
+  },
+  {
+    "id": 69,
+    "name": "عادله",
+    "gender": "female",
+    "fid": 61,
+    "mid": 63
+  },
+  {
+    "id": 70,
+    "name": "خوله القزويني",
+    "gender": "female",
+    "pids": [
+      65
+    ]
+  },
+  {
+    "id": 71,
+    "name": "ياسمين",
+    "gender": "female",
+    "fid": 65,
+    "mid": 70
+  },
+  {
+    "id": 72,
+    "name": "مصطفى",
+    "gender": "male",
+    "fid": 65,
+    "mid": 70
+  },
+  {
+    "id": 73,
+    "name": "علي",
+    "gender": "male",
+    "fid": 65,
+    "mid": 70
+  },
+  {
+    "id": 74,
+    "name": "حنان جواد يلي",
+    "gender": "female",
+    "pids": [
+      66
+    ]
+  },
+  {
+    "id": 75,
+    "name": "يوسف",
+    "gender": "male",
+    "fid": 66,
+    "mid": 74
+  },
+  {
+    "id": 76,
+    "name": "سليمان",
+    "gender": "male",
+    "fid": 66,
+    "mid": 74
+  },
+  {
+    "id": 77,
+    "name": "ايوب",
+    "gender": "male",
+    "fid": 66,
+    "mid": 74
+  },
+  {
+    "id": 78,
+    "name": "مريم",
+    "gender": "female",
+    "fid": 66,
+    "mid": 74
+  },
+  {
+    "id": 79,
+    "name": "فاطمة المحميد",
+    "gender": "female",
+    "dates": "1973",
+    "pids": [
+      67
+    ]
+  },
+  {
+    "id": 80,
+    "name": "بدر عبدالمطلب الرشيد",
+    "gender": "male",
+    "dates": "1997",
+    "fid": 67,
+    "mid": 79
+  },
+  {
+    "id": 81,
+    "name": "محمد عبدالمطلب الرشيد",
+    "gender": "male",
+    "dates": "2000",
+    "fid": 67,
+    "mid": 79
+  },
+  {
+    "id": 82,
+    "name": "رغيد الرشيد",
+    "gender": "female",
+    "dates": "1994",
+    "fid": 67,
+    "mid": 79
+  },
+  {
+    "id": 83,
+    "name": "صديقة حجي حسن",
+    "gender": "female",
+    "pids": [
+      62
+    ]
+  },
+  {
+    "id": 84,
+    "name": "محمد صادق آل الرشيد",
+    "gender": "male",
+    "fid": 62,
+    "mid": 83,
+    "pids": [
+      91
+    ]
+  },
+  {
+    "id": 85,
+    "name": "حيدر",
+    "gender": "male",
+    "fid": 62,
+    "mid": 83,
+    "pids": [
+      94
+    ]
+  },
+  {
+    "id": 86,
+    "name": "عبدالرزاق",
+    "gender": "male",
+    "fid": 62,
+    "mid": 83,
+    "pids": [
+      97
+    ]
+  },
+  {
+    "id": 87,
+    "name": "عبدالفتاح",
+    "gender": "male",
+    "fid": 62,
+    "mid": 83
+  },
+  {
+    "id": 88,
+    "name": "عبدالوهاب",
+    "gender": "male",
+    "fid": 62,
+    "mid": 83
+  },
+  {
+    "id": 89,
+    "name": "صالحه",
+    "gender": "female",
+    "fid": 62,
+    "mid": 83
+  },
+  {
+    "id": 90,
+    "name": "وجيهه",
+    "gender": "female",
+    "fid": 62,
+    "mid": 83
+  },
+  {
+    "id": 91,
+    "name": "طاهره يعقوب ابو البنات",
+    "gender": "female",
+    "pids": [
+      84
+    ]
+  },
+  {
+    "id": 92,
+    "name": "عبدالاله",
+    "gender": "male",
+    "fid": 84,
+    "mid": 91
+  },
+  {
+    "id": 93,
+    "name": "منذر",
+    "gender": "male",
+    "fid": 84,
+    "mid": 91
+  },
+  {
+    "id": 94,
+    "name": "نجاح المتروك",
+    "gender": "female",
+    "pids": [
+      85
+    ]
+  },
+  {
+    "id": 95,
+    "name": "هاشم",
+    "gender": "male",
+    "fid": 85,
+    "mid": 94
+  },
+  {
+    "id": 96,
+    "name": "هدى",
+    "gender": "female",
+    "fid": 85,
+    "mid": 94
+  },
+  {
+    "id": 97,
+    "name": "نادية المحميد",
+    "gender": "female",
+    "pids": [
+      86
+    ]
+  },
+  {
+    "id": 98,
+    "name": "محمد",
+    "gender": "male",
+    "fid": 86,
+    "mid": 97
+  },
+  {
+    "id": 99,
+    "name": "علي",
+    "gender": "male",
+    "fid": 86,
+    "mid": 97
+  },
+  {
+    "id": 100,
+    "name": "فاطمه",
+    "gender": "female",
+    "fid": 86,
+    "mid": 97
+  }
+]

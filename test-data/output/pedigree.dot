@@ -1,0 +1,23 @@
+digraph pedigree {
+  rankdir=RL;
+  node [shape=box fontsize=11 margin="0.15,0.08" penwidth=0.5];
+  edge [arrowhead=none color="#666666"];
+  label="Pedigree Chart — Ancestors of محمد رضا";
+  labelloc=t; fontsize=16; fontname="Arial Bold";
+  bgcolor="#F8F9FA";
+  "@I8@" [label="عبدالله رشيد\n – ✝" style="filled,rounded,dashed" fillcolor="#4A90D9" fontcolor="white" fontname="Arial"];
+  "@I15@" [label="أم ل حجي حيدر" style="filled,rounded" fillcolor="#E91E78" fontcolor="white" fontname="Arial"];
+  "@I5@" [label="رشيد\n – ✝" style="filled,rounded,dashed" fillcolor="#4A90D9" fontcolor="white" fontname="Arial"];
+  "@I7@" [label="أم ل عباس رشيد" style="filled,rounded" fillcolor="#E91E78" fontcolor="white" fontname="Arial"];
+  "@I1@" [label="حسن\n – ✝" style="filled,rounded,dashed" fillcolor="#4A90D9" fontcolor="white" fontname="Arial"];
+  "@I3@" [label="محمد باقر\n – ✝" style="filled,rounded,dashed" fillcolor="#4A90D9" fontcolor="white" fontname="Arial"];
+  "@I2@" [label="?" style="filled,rounded" fillcolor="#E91E78" fontcolor="white" fontname="Arial"];
+  "@I20@" [label="محمد رضا\n – ✝" style="filled,rounded,dashed" fillcolor="#4A90D9" fontcolor="white" fontname="Arial"];
+  "@I3@" -> "@I1@";
+  "@I3@" -> "@I2@";
+  "@I5@" -> "@I3@";
+  "@I8@" -> "@I5@";
+  "@I8@" -> "@I7@";
+  "@I20@" -> "@I8@";
+  "@I20@" -> "@I15@";
+}
